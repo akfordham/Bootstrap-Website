@@ -1,0 +1,60 @@
+// Requires jQuery (loaded from CDN in each page)
+
+$(function () {
+  // Back to top button
+  const btn = $("#backToTop");
+  $(window).on("scroll", function () {
+    if ($(window).scrollTop() > 250) btn.fadeIn();
+    else btn.fadeOut();
+  });
+  btn.on("click", function () {
+    $("html, body").animate({ scrollTop: 0 }, 500);
+  });
+
+  // Dark mode toggle (stored in localStorage)
+  const saved = localStorage.getItem("darkMode") === "true";
+  if (saved) $("html").addClass("dark-mode");
+
+  $("#toggleTheme").on("click", function () {
+    $("html").toggleClass("dark-mode");
+    localStorage.setItem("darkMode", $("html").hasClass("dark-mode"));
+  });
+
+  // Gallery filter
+  $(".filter-btn").on("click", function () {
+    const tag = $(this).data("tag");
+    $(".filter-btn").removeClass("active");
+    $(this).addClass("active");
+
+    if (tag === "all") $(".gallery-item").show();
+    else {
+      $(".gallery-item").hide();
+      $(`.gallery-item[data-tag='${tag}']`).show();
+    }
+  });
+
+  // Contact form validation (client-side)
+  $("#contactForm").on("submit", function (e) {
+    const name = $("#name").val().trim();
+    const email = $("#email").val().trim();
+    const msg = $("#message").val().trim();
+
+    const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+
+    if (!name || !emailOk || msg.length < 10) {
+      e.preventDefault();
+      $("#formAlert")
+        .removeClass("d-none alert-success")
+        .addClass("alert-danger")
+        .text("Please enter a name, a valid email, and a message (10+ characters).");
+      return;
+    }
+
+    e.preventDefault(); // don’t actually send anywhere for a class demo
+    $("#formAlert")
+      .removeClass("d-none alert-danger")
+      .addClass("alert-success")
+      .text("Message sent (demo). Thank you!");
+    this.reset();
+  });
+});

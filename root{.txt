@@ -1,0 +1,38 @@
+:root{
+  --brand:#0d6efd;
+  --soft:#f6f8fb;
+}
+
+body{ background: var(--soft); }
+
+.navbar-brand{ font-weight:800; letter-spacing:0.2px; }
+
+.hero{
+  background: linear-gradient(135deg, rgba(13,110,253,.90), rgba(13,110,253,.55)),
+    url("https://picsum.photos/seed/hero/1600/900") center/cover no-repeat;
+  color:#fff;
+  border-radius: 18px;
+}
+
+.section-title{ font-weight:800; }
+.card{ border:0; border-radius:16px; box-shadow: 0 10px 30px rgba(0,0,0,.06); }
+.badge-soft{ background: rgba(13,110,253,.10); color: var(--brand); }
+
+footer{
+  color:#6c757d;
+}
+
+#backToTop{
+  position: fixed;
+  right: 18px;
+  bottom: 18px;
+  display:none;
+  border-radius: 999px;
+  box-shadow: 0 10px 30px rgba(0,0,0,.12);
+}
+
+.dark-mode body{ background:#0b1220 !important; }
+.dark-mode .card{ background:#0f172a; color:#e5e7eb; }
+.dark-mode .navbar, .dark-mode footer{ background:#0b1220 !important; }
+.dark-mode .text-muted{ color:#9ca3af !important; }
+.dark-mode .list-group-item{ background:#0f172a; color:#e5e7eb; }
